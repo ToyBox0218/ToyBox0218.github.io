@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="ja" href="https://toybox0218.github.io/ja/cat-hero-sudoku/">
 <link rel="alternate" hreflang="x-default" href="https://toybox0218.github.io/cat-hero-sudoku/">
 <link rel="icon" type="image/png" href="/img/favicon.png">
-<link rel="stylesheet" href="/site.css?v=20261212f">
+<link rel="stylesheet" href="/site.css?v=20261212h">
 </head>
 <body>
 <header class="topbar">
@@ -46,6 +46,18 @@
     </div>
   </section>
   <div class="monster-row" aria-hidden="true"><img src="/img/cat-hero-sudoku/monster-0.webp" width="72" height="72" alt=""><img src="/img/cat-hero-sudoku/monster-1.webp" width="72" height="72" alt=""><img src="/img/cat-hero-sudoku/monster-2.webp" width="72" height="72" alt=""><img src="/img/cat-hero-sudoku/monster-3.webp" width="72" height="72" alt=""><img src="/img/cat-hero-sudoku/monster-4.webp" width="72" height="72" alt=""><img src="/img/cat-hero-sudoku/monster-5.webp" width="72" height="72" alt=""><img src="/img/cat-hero-sudoku/monster-6.webp" width="72" height="72" alt=""><img src="/img/cat-hero-sudoku/monster-7.webp" width="72" height="72" alt=""><img src="/img/cat-hero-sudoku/monster-8.webp" width="72" height="72" alt=""><img src="/img/cat-hero-sudoku/monster-9.webp" width="72" height="72" alt=""></div>
+
+  <section class="section section-trailer">
+    <div class="wrap">
+      <h2 class="sec-title">Game Trailer</h2>
+      <div class="trailer" data-yt="L7ytR6W66Ck" data-title="Game Trailer">
+        <button type="button" class="trailer-btn" aria-label="Play trailer">
+          <img src="/img/cat-hero-sudoku/en/trailer.webp" width="960" height="540" loading="lazy" alt="">
+          <span class="trailer-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Play trailer</span>
+        </button>
+      </div>
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap">
@@ -139,6 +151,7 @@
 </footer>
 <script>
 document.addEventListener('click',function(e){document.querySelectorAll('details.langsel[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.querySelectorAll('[data-yt]').forEach(function(w){w.querySelector('button').addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+w.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=w.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;w.replaceChildren(f)})});
 document.querySelectorAll('[data-carousel]').forEach(function(c){var tr=c.querySelector('.track');c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:(+b.dataset.dir)*tr.clientWidth*0.8,behavior:'smooth'})})})});
 </script>
 </body>

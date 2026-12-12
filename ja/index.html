@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="ja" href="https://toybox0218.github.io/ja/">
 <link rel="alternate" hreflang="x-default" href="https://toybox0218.github.io/">
 <link rel="icon" type="image/png" href="/img/favicon.png">
-<link rel="stylesheet" href="/site.css?v=20261212f">
+<link rel="stylesheet" href="/site.css?v=20261212h">
 </head>
 <body>
 <header class="topbar">
@@ -108,6 +108,7 @@
 </footer>
 <script>
 document.addEventListener('click',function(e){document.querySelectorAll('details.langsel[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.querySelectorAll('[data-yt]').forEach(function(w){w.querySelector('button').addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+w.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=w.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;w.replaceChildren(f)})});
 document.querySelectorAll('[data-carousel]').forEach(function(c){var tr=c.querySelector('.track');c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:(+b.dataset.dir)*tr.clientWidth*0.8,behavior:'smooth'})})})});
 </script>
 </body>
