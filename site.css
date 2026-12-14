@@ -301,3 +301,54 @@ html[lang="en"] .feature h3 { letter-spacing: 0; }
   .foot-in { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
   .copy { padding: 20px 22px 0; margin-top: 44px; }
 }
+
+/* ---------- Policy pages (privacy.html, privacy-1.0.html, delete.html) ----------
+   Only the look changes; the policy text, headings, dates, anchors (#zh / #en) and links are untouched. */
+.policy main { max-width: 880px; margin: 0 auto; padding: 128px 40px 112px; }
+.policy main > header { padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+.policy main > header .brand { font-size: 13px; font-weight: 600; letter-spacing: .32em; color: var(--plum-2); }
+.policy h1 { margin: 14px 0 10px; font-size: clamp(28px, 4vw, 42px); line-height: 1.35; letter-spacing: .04em; color: var(--ink); }
+.policy article[lang="en"] h1 { letter-spacing: 0; }
+.policy .date { margin: 0; color: var(--muted); font-size: 15px; }
+.policy main > header nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.policy main > header nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--plum); text-decoration: none; font-size: 15px; font-weight: 600; transition: background .25s, border-color .25s; }
+.policy main > header nav a:hover { border-color: var(--plum); background: var(--paper); }
+.policy article { color: var(--ink-2); font-size: 16px; line-height: 1.95; }
+.policy article > p:first-child { margin-top: 36px; }
+.policy h2 { margin: 52px 0 14px; font-size: clamp(21px, 2.4vw, 25px); line-height: 1.45; letter-spacing: .04em; color: var(--plum); }
+.policy h3 { margin: 30px 0 8px; font-size: 18px; color: var(--ink); }
+.policy article[lang="en"] h2, .policy article[lang="en"] h3 { letter-spacing: 0; }
+.policy article a { color: var(--plum); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.policy article a:hover { color: var(--plum-2); }
+.policy p, .policy li { overflow-wrap: anywhere; }
+.policy li { margin: .4em 0; }
+.policy ol li { margin: .55em 0; }
+.policy strong { color: var(--ink); }
+.policy table { width: 100%; margin: 22px 0; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--paper); font-size: 15px; line-height: 1.75; }
+.policy th, .policy td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.policy th + th, .policy td + td { border-left: 1px solid var(--line); }
+.policy tbody tr:last-child td { border-bottom: 0; }
+.policy th { background: var(--cream-2); color: var(--ink); font-weight: 700; }
+.policy td:first-child { width: 40%; color: var(--ink); }
+.policy .mail { display: inline-block; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: inherit; font-weight: 700; color: var(--plum); text-decoration: none; }
+.policy .language { margin-top: 80px; padding-top: 52px; border-top: 1px solid var(--line); }
+.policy .language > h1 { margin-top: 0; }
+.policy-foot { background: #2e1320; color: #e4ccd6; text-align: center; padding: 56px 24px 38px; font-size: 14px; letter-spacing: .06em; }
+.policy-foot img { width: 150px; margin: 0 auto 18px; }
+.policy-foot a { color: #fff; text-underline-offset: 4px; }
+.policy-foot a:hover { color: var(--gold); }
+@media (max-width: 640px) {
+  .policy main { padding: 96px 22px 80px; }
+  .policy table { font-size: 14px; }
+  .policy th, .policy td { padding: 10px 10px; }
+  .policy .language { margin-top: 64px; padding-top: 40px; }
+}
+@media print {
+  .policy-bar, .policy main > header nav { display: none; }
+  .policy main { max-width: none; padding: 0; }
+  .policy a { color: inherit; }
+  .policy .language { break-before: page; }
+  .policy-foot { background: none; color: inherit; padding: 24px 0 0; }
+  .policy-foot img { display: none; }
+}
+.policy-foot a { display: inline-block; padding: 10px 4px; }
