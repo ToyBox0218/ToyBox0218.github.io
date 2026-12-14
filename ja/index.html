@@ -9,107 +9,152 @@
 <meta property="og:description" content="インディーゲームスタジオ TIFFANY GAMES。作品：勇者猫数独。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toybox0218.github.io/ja/">
-<meta property="og:image" content="https://toybox0218.github.io/img/cat-hero-sudoku/og-ja.jpg?v=20261212j">
+<meta property="og:image" content="https://toybox0218.github.io/img/cat-hero-sudoku/og-ja.jpg?v=20261214a">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2a8a7e">
+<meta name="theme-color" content="#fdf6ea">
 <link rel="alternate" hreflang="zh-Hant" href="https://toybox0218.github.io/">
 <link rel="alternate" hreflang="zh-Hans" href="https://toybox0218.github.io/zh-cn/">
 <link rel="alternate" hreflang="en" href="https://toybox0218.github.io/en/">
 <link rel="alternate" hreflang="ja" href="https://toybox0218.github.io/ja/">
 <link rel="alternate" hreflang="x-default" href="https://toybox0218.github.io/">
 <link rel="icon" type="image/png" href="/img/favicon.png">
-<link rel="stylesheet" href="/site.css?v=20261212j">
+<link rel="stylesheet" href="/site.css?v=20261214a">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="topbar">
+<header class="topbar" data-topbar>
   <div class="topbar-in">
-    <a class="brand" href="/ja/"><img src="/img/studio-logo-s.webp" width="84" height="56" alt="TIFFANY GAMES"></a>
-    <nav class="nav"><a href="#games">ゲーム</a><a href="#about">スタジオについて</a><a href="#contact">お問い合わせ</a></nav>
+    <a class="brand" href="/ja/" aria-label="TIFFANY GAMES トップ"><img src="/img/studio/wordmark-s.webp" width="360" height="111" alt="TIFFANY GAMES"></a>
+    <nav class="nav" aria-label="メインメニュー"><a href="#studio">スタジオについて</a><a href="#games">ゲーム</a><a href="#youtube">YouTube</a><a href="#contact">お問い合わせ</a></nav>
     <details class="langsel">
-      <summary aria-label="言語"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9S14.5 18.3 12 21M12 3C9.5 5.7 8.4 8.7 8.4 12s1.1 6.3 3.6 9" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>日本語</span></summary>
+      <summary aria-label="言語"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9S14.5 18.3 12 21M12 3C9.5 5.7 8.4 8.7 8.4 12s1.1 6.3 3.6 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>日本語</span></summary>
       <ul><li><a href="/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="/zh-cn/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li><li><span aria-current="true">日本語</span></li></ul>
     </details>
   </div>
 </header>
-<main>
-  <section class="studio-hero">
-    <div class="studio-panel">
-      <img class="studio-logo" src="/img/studio-logo.webp" width="560" height="373" alt="TIFFANY GAMES">
-      <h1 class="visually-hidden">TIFFANY GAMES</h1>
-      <p class="kicker">インディーゲームスタジオ</p>
-      <p class="tagline">「もう1ステージ」遊びたくなる小さなゲームを作っています。</p>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-sky" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <svg class="waves" viewBox="0 0 1440 900" preserveAspectRatio="none"><path d="M0 250C260 120 520 90 760 150s460 170 680 60v-210H0Z" fill="#fff" opacity=".45"/><path d="M0 720c240-90 470-110 720-40s480 120 720 20v240H0Z" fill="#f6e4cb" opacity=".55"/><path d="M0 640c300 40 520 120 820 70s420-110 620-60" fill="none" stroke="#fff" stroke-width="18" opacity=".5"/></svg>
+      <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i><i class="spark s5"></i><i class="spark s6"></i>
+    </div>
+    <div class="hero-in">
+      <h1 id="hero-h"><img class="hero-logo" src="/img/studio/wordmark.webp" width="1132" height="349" alt="TIFFANY GAMES"></h1>
+      <p class="hero-eyebrow">INDIE GAME STUDIO</p>
+      <p class="hero-lead">「もう1ステージ」遊びたくなる小さなゲームを作っています。</p>
+    </div>
+    <a class="scroll-cue" href="#studio" aria-label="スタジオについて"><span>SCROLL</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <section id="studio" class="sec">
+    <div class="wrap studio">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow"><span>01</span>STUDIO</p>
+        <h2>スタジオについて</h2>
+      </div>
+      <div class="studio-body">
+        <p class="statement" data-reveal>ルールはシンプル、<br>遊ぶほど奥深い。</p>
+        <p class="studio-text" data-reveal>TIFFANY GAMES は小さなインディーゲームスタジオです。ルールはシンプルなのに奥が深いゲームが好きで、どのステージも「もう一回」と思ってもらえるゲームを目指しています。</p>
+        <ul class="values">
+          <li data-reveal><span class="v-no">01</span><div><h3>すぐ遊べる</h3><p>ルールは数行で説明できます。</p></div></li>
+          <li data-reveal><span class="v-no">02</span><div><h3>奥が深い</h3><p>最初から最後まで、新しい挑戦が続きます。</p></div></li>
+          <li data-reveal><span class="v-no">03</span><div><h3>4つの言語</h3><p>繁体字・簡体字中国語、英語、日本語に対応。</p></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section id="games" class="section">
+  <section id="games" class="sec sec-tint">
     <div class="wrap">
-      <h2 class="sec-title">ゲーム</h2>
-      <p class="sec-sub">Google Play で配信中</p>
-      <div class="game-grid">
-        <article class="game-card">
-          <div class="game-body">
-            <div class="game-info">
-              <img class="game-icon" src="/img/cat-hero-sudoku/icon.webp" width="88" height="88" alt="">
-              <div>
-                <h3><a href="/ja/cat-hero-sudoku/">勇者猫数独</a></h3>
-                <p class="tags"><span>ロジックパズル</span><span>ひとりで冒険</span><span>オンライン対戦</span><span class="tag-android">Android</span></p>
-              </div>
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow"><span>02</span>GAMES</p>
+        <h2>ゲーム</h2>
+        <p class="sec-sub">Google Play で配信中</p>
+      </div>
+      <article class="work" data-reveal>
+        <div class="work-media trailer" data-yt="dndEQVwqYzM" data-title="勇者猫数独 ゲームトレーラー">
+          <button type="button" class="trailer-btn" aria-label="トレーラーを再生">
+            <img src="/img/cat-hero-sudoku/ja/poster.webp" width="1600" height="900" loading="lazy" alt="">
+            <span class="play-ring" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </button>
+        </div>
+        <div class="work-info">
+          <div class="work-title">
+            <img class="work-icon" src="/img/cat-hero-sudoku/icon.webp" width="88" height="88" alt="">
+            <div>
+              <p class="work-kind">ロジックパズル・Android</p>
+              <h3><a href="/ja/cat-hero-sudoku/">勇者猫数独</a></h3>
             </div>
-            <p class="game-desc">オンラインで頭脳サバイバル！モンスターロイヤルで色エリアに隠れたモンスターを見つけ、最後まで生き残ろう。</p>
-            <p class="actions"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.tiffanygames.catherosudoku"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 3.2v17.6c0 .7.8 1.2 1.4.8l14.2-8.8c.6-.4.6-1.2 0-1.6L6.4 2.4C5.8 2 5 2.5 5 3.2Z"/></svg>Google Play で入手</a><a class="btn btn-ghost" href="/ja/cat-hero-sudoku/">ゲーム紹介</a></p>
-            <p class="small-links"><a href="/privacy.html#en">プライバシーポリシー</a><span aria-hidden="true">·</span><a href="/delete.html#en">データ削除について</a></p>
           </div>
-        </article>
-      </div>
-      <p class="note">プライバシーポリシーとデータ削除の説明は、現在、英語版と繁体字中国語版をご用意しています。</p>
+          <p class="work-desc">オンラインで頭脳サバイバル！モンスターロイヤルで色エリアに隠れたモンスターを見つけ、最後まで生き残ろう。</p>
+          <ul class="work-facts"><li><strong>300</strong><span>ステージの勇者の道</span></li><li><strong>毎日</strong><span>1回の勇者の試練</span></li><li><strong>対戦</strong><span>モンスターロイヤル</span></li></ul>
+          <p class="work-actions">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.tiffanygames.catherosudoku"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 3.2v17.6c0 .7.8 1.2 1.4.8l14.2-8.8c.6-.4.6-1.2 0-1.6L6.4 2.4C5.8 2 5 2.5 5 3.2Z"/></svg>Google Play で入手</a>
+            <a class="btn btn-line" href="/ja/cat-hero-sudoku/">ゲーム紹介<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="about" class="section section-alt">
+  <section id="youtube" class="sec">
     <div class="wrap">
-      <h2 class="sec-title">スタジオについて</h2>
-      <p class="about-text">TIFFANY GAMES は小さなインディーゲームスタジオです。ルールはシンプルなのに奥が深いゲームが好きで、どのステージも「もう一回」と思ってもらえるゲームを目指しています。</p>
-      <div class="values">
-        <div class="value"><img src="/img/cat-hero-sudoku/monster-0.webp" width="64" height="64" alt=""><h3>すぐ遊べる</h3><p>ルールは数行で説明できます。</p></div>
-        <div class="value"><img src="/img/cat-hero-sudoku/monster-3.webp" width="64" height="64" alt=""><h3>奥が深い</h3><p>最初から最後まで、新しい挑戦が続きます。</p></div>
-        <div class="value"><img src="/img/cat-hero-sudoku/monster-7.webp" width="64" height="64" alt=""><h3>4つの言語</h3><p>繁体字・簡体字中国語、英語、日本語に対応。</p></div>
+      <div class="yt" data-reveal>
+        <img class="yt-avatar" src="/img/studio/channel-avatar.webp" width="480" height="480" loading="lazy" alt="TIFFANY GAMES チャンネルアイコン">
+        <div class="yt-text">
+          <p class="eyebrow"><span>03</span>YOUTUBE</p>
+          <h2>YouTube チャンネル</h2>
+          <p class="yt-handle">@TiffanyGamesStudio</p>
+          <p class="yt-desc">勇者猫数独のトレーラーやゲーム動画は、YouTube チャンネルで公開しています。</p>
+          <p><a class="btn btn-primary" href="https://www.youtube.com/@TiffanyGamesStudio" rel="noopener">YouTube チャンネルへ<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="section">
-    <div class="wrap contact">
-      <h2 class="sec-title">お問い合わせ</h2>
-      <p>ご質問やご意見は、メールでお気軽にどうぞ。</p>
-      <p><a class="mail" href="mailto:toybox0218@gmail.com">toybox0218@gmail.com</a></p>
+  <section id="contact" class="sec sec-tint">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow"><span>04</span>CONTACT</p>
+        <h2>お問い合わせ</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-mail" data-reveal>
+          <p>ご質問やご意見は、メールでお気軽にどうぞ。</p>
+          <a class="mail" href="mailto:toybox0218@gmail.com">toybox0218@gmail.com</a>
+        </div>
+        <div data-reveal>
+          <ul class="contact-links">
+            <li><a href="/privacy.html#en"><span>プライバシーポリシー</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="/delete.html#en"><span>データ削除について</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+          <p class="note">プライバシーポリシーとデータ削除の説明は、現在、英語版と繁体字中国語版をご用意しています。</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 <footer class="foot">
-  <div class="foot-in">
-    <div class="foot-brand">
-      <img src="/img/studio-logo-s.webp" width="120" height="80" alt="TIFFANY GAMES">
-      <p>インディーゲームスタジオ</p>
-    </div>
-    <div>
-      <h4>ゲーム</h4>
-      <ul><li><a href="/ja/cat-hero-sudoku/">勇者猫数独</a></li></ul>
-    </div>
-    <div>
-      <h4>サポート</h4>
-      <ul>
-        <li><a href="/privacy.html#en">プライバシーポリシー</a></li>
-        <li><a href="/delete.html#en">データ削除について</a></li>
-        <li><a href="mailto:toybox0218@gmail.com">お問い合わせ</a></li>
-      </ul>
-    </div>
+  <div class="wrap foot-in">
+    <div class="foot-brand"><img src="/img/studio/wordmark-s.webp" width="360" height="111" alt="TIFFANY GAMES" loading="lazy"><p>インディーゲームスタジオ</p></div>
+    <div class="foot-col"><h4>ゲーム</h4><ul><li><a href="/ja/cat-hero-sudoku/">勇者猫数独</a></li></ul></div>
+    <div class="foot-col"><h4>サポート</h4><ul><li><a href="/privacy.html#en">プライバシーポリシー</a></li><li><a href="/delete.html#en">データ削除について</a></li><li><a href="mailto:toybox0218@gmail.com">お問い合わせ</a></li></ul></div>
+    <div class="foot-col"><h4>フォロー</h4><ul><li><a href="https://www.youtube.com/@TiffanyGamesStudio" rel="noopener">YouTube</a></li><li><a href="https://play.google.com/store/apps/details?id=com.tiffanygames.catherosudoku">Google Play</a></li></ul></div>
   </div>
   <p class="copy">© 2026 TIFFANY GAMES</p>
 </footer>
 <script>
+(function(){
 document.addEventListener('click',function(e){document.querySelectorAll('details.langsel[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
-document.querySelectorAll('[data-yt]').forEach(function(w){w.querySelector('button').addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+w.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=w.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;w.replaceChildren(f)})});
+document.querySelectorAll('[data-yt]').forEach(function(w){var b=w.querySelector('button');if(!b)return;b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+w.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=w.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;w.replaceChildren(f)})});
 document.querySelectorAll('[data-carousel]').forEach(function(c){var tr=c.querySelector('.track');c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:(+b.dataset.dir)*tr.clientWidth*0.8,behavior:'smooth'})})})});
+var bar=document.querySelector('[data-topbar]');if(bar){var s=function(){bar.classList.toggle('is-solid',window.scrollY>40)};s();window.addEventListener('scroll',s,{passive:true})}
+var els=document.querySelectorAll('[data-reveal]');
+if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('is-in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+els.forEach(function(el){var p=el.parentElement,i=p?Array.prototype.indexOf.call(p.querySelectorAll(':scope > [data-reveal]'),el):0;if(i>0)el.style.transitionDelay=Math.min(i,4)*90+'ms';io.observe(el)});
+})();
 </script>
 </body>
 </html>
