@@ -463,3 +463,86 @@ html[lang="en"] .feature h3 { letter-spacing: 0; }
   .policy-foot img { display: none; }
 }
 .policy-foot a { display: inline-block; padding: 10px 4px; }
+
+/* ==========================================================================
+   2026-12-16 trial: "dusk" theme (body.dusk, generated pages only).
+   The cream page and the deep-plum footer swap places: page and sections are deep plum,
+   the footer and the primary buttons become cream. Policy pages have no .dusk and keep the cream look.
+   ========================================================================== */
+.dusk {
+  --cream: #2e1320;
+  --cream-2: #3a1929;
+  --paper: #45202f;
+  --ink: #fdf1f5;
+  --ink-2: #ecd6df;
+  --muted: #c9abb8;
+  --line: rgba(255, 220, 235, .16);
+  --plum: #f7b8d6;
+  --plum-2: #f4a9cc;
+  color-scheme: dark;
+}
+/* top bar */
+.dusk .topbar.is-solid { background: rgba(46, 19, 32, .88); box-shadow: 0 1px 0 var(--line); }
+.dusk .brand img { filter: drop-shadow(0 0 1px rgba(255, 236, 244, .7)) drop-shadow(0 0 10px rgba(247, 184, 214, .28)); }
+.dusk .sound-btn, .dusk .langsel summary { background: rgba(255, 255, 255, .07); }
+.dusk .mini-sound { background: rgba(255, 255, 255, .07); }
+.dusk .sound-btn[aria-pressed="true"], .dusk .mini-sound[aria-pressed="true"] { color: #5c1a33; background: #fdf6ea; border-color: #fdf6ea; }
+.dusk .langsel ul { background: #45202f; box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 0 1px var(--line); }
+.dusk .langsel li a:hover { background: rgba(255, 255, 255, .08); }
+.dusk .langsel li span { background: rgba(247, 184, 214, .16); }
+/* buttons: the plum button becomes cream with plum text */
+.dusk .btn-primary { background: #fdf6ea; color: #5c1a33; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .55); }
+.dusk .btn-primary:hover { background: #fff; box-shadow: 0 16px 30px -10px rgba(0, 0, 0, .6), 0 0 0 4px rgba(247, 184, 214, .25); }
+.dusk .btn-line { border-color: rgba(247, 184, 214, .5); }
+.dusk .btn-line:hover { border-color: var(--plum); background: rgba(255, 255, 255, .07); }
+/* home hero: night sky with soft pink / lavender glows; the wordmark gets a thin light rim and a soft halo */
+.dusk .hero { background: linear-gradient(180deg, #24101b 0%, #2e1424 55%, var(--cream) 100%); }
+.dusk .blob { opacity: .3; }
+.dusk .b1 { background: #c2477f; }
+.dusk .b2 { background: #b27a2e; }
+.dusk .b3 { background: #7b52c2; }
+.dusk .spark { opacity: .85; }
+/* fade the glows into the section below so the hero has no hard bottom edge */
+.dusk .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; z-index: 0; background: linear-gradient(to bottom, rgba(46, 19, 32, 0), var(--cream)); pointer-events: none; }
+.dusk .hero-in { z-index: 1; }
+.dusk .hero-mark { isolation: isolate; }
+.dusk .hero-mark::before { content: ""; position: absolute; inset: -8% -4%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 214, 234, .26), rgba(255, 214, 234, .1) 55%, rgba(255, 214, 234, 0)); pointer-events: none; }
+.dusk .hero-logo { filter: drop-shadow(0 0 1.5px rgba(255, 238, 246, .85)) drop-shadow(0 0 18px rgba(247, 184, 214, .35)) drop-shadow(0 18px 30px rgba(0, 0, 0, .35)); }
+/* cards and panels */
+.dusk .work, .dusk .mini, .dusk .feature { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6), 0 0 0 1px var(--line); }
+.dusk .trailer-frame { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6), 0 0 0 1px var(--line); }
+.dusk .yt-avatar { box-shadow: 0 0 0 10px #fdf6ea, 0 0 0 11px var(--line), 0 30px 60px -20px rgba(0, 0, 0, .55); }
+.dusk .social a { background: rgba(255, 255, 255, .06); }
+.dusk .social a:hover { background: rgba(255, 255, 255, .1); }
+.dusk .social svg path[fill="#fff"] { fill: #2e1320; }
+/* game page header over the meadow art: dark fade at the bottom, dark pills for text */
+.dusk .game-hero { background: linear-gradient(to bottom, rgba(46, 19, 32, .05), rgba(46, 19, 32, .45) 62%, var(--cream)), url(/img/bg/meadow-middle.webp) center 35% / cover; }
+.dusk .crumb, .dusk .crumb a { color: var(--ink); }
+.dusk .crumb a { background: rgba(46, 19, 32, .82); }
+.dusk .crumb a:hover { color: var(--plum); }
+.dusk .crumb span { background: rgba(46, 19, 32, .7); }
+.dusk .crumb span[aria-hidden] { background: none; color: #2e1320; font-weight: 700; }
+.dusk .gh-lead { background: rgba(46, 19, 32, .86); color: var(--ink); box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .5); }
+.dusk .tags span { background: rgba(46, 19, 32, .82); }
+/* mini puzzle: board stays white like the game; messages in light red / green */
+.dusk .mini-feedback { color: #ffa3b4; }
+.dusk .mini-feedback.is-ok { color: #8ee6c4; }
+/* feature rows: fade the art into the dark card */
+/* the art shows only behind the screenshot; the text column sits on a near-solid dark layer (bright art behind light text fails contrast) */
+.dusk .feature::after { background: linear-gradient(90deg, rgba(69, 32, 47, .3) 0%, rgba(69, 32, 47, .94) 25%, rgba(69, 32, 47, .97) 100%); }
+.dusk .feature:nth-child(even)::after { background: linear-gradient(270deg, rgba(69, 32, 47, .3) 0%, rgba(69, 32, 47, .94) 25%, rgba(69, 32, 47, .97) 100%); }
+@media (max-width: 640px) {
+  .dusk .feature::after, .dusk .feature:nth-child(even)::after { background: linear-gradient(180deg, rgba(69, 32, 47, .3) 0%, rgba(69, 32, 47, .96) 46%); }
+}
+.dusk .feature-shot img, .dusk .track img { box-shadow: 0 14px 28px rgba(0, 0, 0, .45); }
+.dusk .world { box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .6); }
+.dusk .world figcaption { background: rgba(46, 19, 32, .9); }
+.dusk .car-btn { background: #45202f; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .5); }
+.dusk .cta { background: linear-gradient(to bottom, var(--cream-2), #4a2133); }
+/* footer: was deep plum, now cream (the swap) */
+.dusk .foot { background: #fdf6ea; color: #3b2130; }
+.dusk .foot-brand p { color: #6b5560; }
+.dusk .foot h4 { color: #5c1a33; }
+.dusk .foot a { color: #5e4452; }
+.dusk .foot a:hover { color: #5c1a33; }
+.dusk .copy { border-top-color: rgba(92, 24, 40, .14); color: #6b5560; }
