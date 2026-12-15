@@ -465,26 +465,22 @@ html[lang="en"] .feature h3 { letter-spacing: 0; }
 .policy-foot a { display: inline-block; padding: 10px 4px; }
 
 /* ==========================================================================
-   2026-12-16 "lilac" theme (body.lilac, generated pages only).
-   Large backgrounds alternate lilac / cream: the first screen is lilac, then cream, lilac, cream ...
-   Lilac comes from the GAMES letters of the wordmark (family of #ebcdfb). Text, buttons and the
-   deep-plum footer keep the cream design's colours; only the grey small text is a step darker for AA 4.5.
-   Policy pages have no .lilac and keep the cream look.
+   2026-12-16 "lilac" accents (body.lilac, generated pages only).
+   The first screen stays the cream hero with pink / lavender lines (341755e). Below it the page stays
+   cream; the beige alternate bands become a very light lilac, and a thin pink + lilac wave line
+   marks each boundary between sections, echoing the hero lines.
+   Text, buttons and the deep-plum footer keep the cream design's colours; only the grey small text
+   is a step darker for AA 4.5. Policy pages have no .lilac and keep the cream look.
    ========================================================================== */
 .lilac {
-  --lilac: #efd6fb;
-  --lilac-2: #e7c6f8;
   --muted: #6a5461;
+  --lilac-soft: #f6ebfc;
 }
-/* home: lilac first screen, then cream / lilac / cream / lilac */
-.lilac .hero { background: linear-gradient(180deg, var(--lilac-2) 0%, var(--lilac) 58%, var(--lilac) 100%); }
-.lilac .b1 { background: #ffc6e2; }
-.lilac .b2 { background: #fff3dc; opacity: .7; }
-.lilac .b3 { background: #d9b6f5; }
-.lilac .sec-tint { background: var(--lilac); }
-/* game page: the meadow art fades into lilac; download block is lilac */
-.lilac .game-hero { background: linear-gradient(to bottom, rgba(239, 214, 251, .22), rgba(239, 214, 251, .62) 60%, var(--lilac)), url(/img/bg/meadow-middle.webp) center 35% / cover; }
-.lilac .cta { background: linear-gradient(to bottom, var(--lilac), #ebcdfb); }
-.lilac .langsel li span { background: #f6e8fd; }
+.lilac .sec-tint { background: var(--lilac-soft); }
+.lilac .cta { background: linear-gradient(to bottom, var(--lilac-soft), #f1def9); }
 /* feature numbers sit on the art fade inside the cards: one step darker than the other small grey text */
 .lilac .feature-no { color: var(--ink-2); }
+/* wave seam on the top edge of every section after the first (it straddles the boundary) */
+.lilac main > section + section::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 28px; z-index: 1; pointer-events: none; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='28' viewBox='0 0 320 28'><path d='M0 14C40 4 120 4 160 14S280 24 320 14' fill='none' stroke='%23f6c4e0' stroke-width='6' stroke-linecap='round' opacity='.6'/><path d='M0 16C40 24 120 24 160 16S280 6 320 16' fill='none' stroke='%23c99be8' stroke-width='2' opacity='.85'/></svg>") repeat-x 0 50% / 320px 28px; animation: seam-flow 48s linear infinite; }
+@keyframes seam-flow { to { background-position: 320px 50%; } }
+@media (prefers-reduced-motion: reduce) { .lilac main > section + section::before { animation: none; } }
