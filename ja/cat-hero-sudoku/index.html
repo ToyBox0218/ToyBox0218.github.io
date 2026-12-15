@@ -9,7 +9,7 @@
 <meta property="og:description" content="勇者猫数独：推理で、色エリアに隠れたすべてのモンスターを見つけよう。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toybox0218.github.io/ja/cat-hero-sudoku/">
-<meta property="og:image" content="https://toybox0218.github.io/img/cat-hero-sudoku/og-ja.jpg?v=20261215a">
+<meta property="og:image" content="https://toybox0218.github.io/img/cat-hero-sudoku/og-ja.jpg?v=20261215b">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fdf6ea">
 <link rel="alternate" hreflang="zh-Hant" href="https://toybox0218.github.io/cat-hero-sudoku/">
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="ja" href="https://toybox0218.github.io/ja/cat-hero-sudoku/">
 <link rel="alternate" hreflang="x-default" href="https://toybox0218.github.io/cat-hero-sudoku/">
 <link rel="icon" type="image/png" href="/img/favicon.png">
-<link rel="stylesheet" href="/site.css?v=20261215a">
+<link rel="stylesheet" href="/site.css?v=20261215b">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -75,6 +75,25 @@
         <li data-reveal><img src="/img/cat-hero-sudoku/monster-4.webp" width="56" height="56" alt=""><span class="v-no">02</span><strong>各行・各列に1匹</strong><span class="rule-text">同じ行・同じ列に2匹目はいません。</span></li>
         <li data-reveal><img src="/img/cat-hero-sudoku/monster-8.webp" width="56" height="56" alt=""><span class="v-no">03</span><strong>となり合わない</strong><span class="rule-text">モンスター同士は隣り合いません。ななめも不可です。</span></li>
       </ol>
+      <div id="try" class="mini" data-puzzle data-reveal>
+        <div class="mini-board-wrap">
+          <div class="mini-board" role="group" aria-label="4×4 ミニ盤面" aria-describedby="try-desc"><span class="mini-cell r0" data-cell="0"><svg class="mini-x" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.1 3.1l3.8 3.8M6.9 3.1l-3.8 3.8" fill="none" stroke="#FFF8E8" stroke-width=".8" stroke-linecap="round"/></svg></span><span class="mini-cell r0" data-cell="1"></span><span class="mini-cell r0" data-cell="2"></span><span class="mini-cell r1" data-cell="3"></span><span class="mini-cell r3" data-cell="4"><img src="/img/cat-hero-sudoku/monster-3.webp" width="160" height="160" alt=""></span><span class="mini-cell r0" data-cell="5"><svg class="mini-x" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.1 3.1l3.8 3.8M6.9 3.1l-3.8 3.8" fill="none" stroke="#FFF8E8" stroke-width=".8" stroke-linecap="round"/></svg></span><span class="mini-cell r0" data-cell="6"><svg class="mini-x" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.1 3.1l3.8 3.8M6.9 3.1l-3.8 3.8" fill="none" stroke="#FFF8E8" stroke-width=".8" stroke-linecap="round"/></svg></span><span class="mini-cell r1" data-cell="7"><svg class="mini-x" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.1 3.1l3.8 3.8M6.9 3.1l-3.8 3.8" fill="none" stroke="#FFF8E8" stroke-width=".8" stroke-linecap="round"/></svg></span><span class="mini-cell r2" data-cell="8"><svg class="mini-x" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.1 3.1l3.8 3.8M6.9 3.1l-3.8 3.8" fill="none" stroke="#FFF8E8" stroke-width=".8" stroke-linecap="round"/></svg></span><span class="mini-cell r0" data-cell="9"></span><span class="mini-cell r1" data-cell="10"></span><span class="mini-cell r1" data-cell="11"></span><button type="button" class="mini-cell r2 mini-pick" data-cell="12" data-ok="0" data-hl="4 0 8 12" data-msg="そのマスには×があるよ。青いモンスターと同じ列だから、2匹目はいないんだ。もう一度！" aria-label="いちばん下の行の1マス目（×あり）" disabled><svg class="mini-x" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.1 3.1l3.8 3.8M6.9 3.1l-3.8 3.8" fill="none" stroke="#FFF8E8" stroke-width=".8" stroke-linecap="round"/></svg></button><button type="button" class="mini-cell r2 mini-pick" data-cell="13" data-ok="1" data-hl="" data-msg="緑のエリアで×がないのは、このマスだけ。" aria-label="いちばん下の行の2マス目（緑のエリア）" disabled><img class="mini-found" src="/img/cat-hero-sudoku/monster-2.webp" width="160" height="160" alt="" loading="lazy"><i class="mini-spark" aria-hidden="true"></i></button><button type="button" class="mini-cell r1 mini-pick" data-cell="14" data-ok="0" data-hl="8 12 13" data-msg="ここにいるとしたら、緑のエリアの3マスがどれも使えなくなって、緑のモンスターの居場所がなくなるよ。もう一度！" aria-label="いちばん下の行の3マス目（紫のエリア）" disabled></button><button type="button" class="mini-cell r1 mini-pick" data-cell="15" data-ok="0" data-hl="8 12 13" data-msg="ここにいるとしたら、緑のエリアの3マスがどれも使えなくなって、緑のモンスターの居場所がなくなるよ。もう一度！" aria-label="いちばん下の行の4マス目（紫のエリア）" disabled></button><span class="mini-rowmark" aria-hidden="true"></span></div>
+          <p id="try-desc" class="visually-hidden">青いモンスターは2行目の1マス目。1列目と2行目のほかのマスには×。いちばん下の行：1マス目は×、2マス目は緑のエリア、3・4マス目は紫のエリア。緑のエリアは3行目の1マス目と、4行目の1・2マス目。</p>
+        </div>
+        <div class="mini-text">
+          <p class="eyebrow">TRY IT</p>
+          <h3>この行で、モンスターがいるのはどのマス？</h3>
+          <p class="mini-legend">青いモンスターはもう見つけたよ。×はモンスターがいないマス。</p>
+          <p class="mini-prompt js-only">モンスターがいると思うマスを選んでね。</p>
+          <p class="mini-feedback js-only" role="status" aria-live="polite"></p>
+          <div class="mini-done" hidden>
+            <p class="mini-win">見つけた！300ステージがきみを待っているよ。</p>
+            <p><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.tiffanygames.catherosudoku"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 3.2v17.6c0 .7.8 1.2 1.4.8l14.2-8.8c.6-.4.6-1.2 0-1.6L6.4 2.4C5.8 2 5 2.5 5 3.2Z"/></svg>Google Play で入手</a></p>
+          </div>
+          <p class="mini-nojs">ゲームをダウンロードして、自分で見つけよう！<br><a class="btn btn-line" href="https://play.google.com/store/apps/details?id=com.tiffanygames.catherosudoku"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M5 3.2v17.6c0 .7.8 1.2 1.4.8l14.2-8.8c.6-.4.6-1.2 0-1.6L6.4 2.4C5.8 2 5 2.5 5 3.2Z"/></svg>Google Play で入手</a></p>
+          <p class="mini-tools js-only"><button type="button" class="mini-sound" aria-pressed="false" data-on="効果音：オン" data-off="効果音：オフ"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="snd-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-mute" d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>効果音：オフ</span></button></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -158,6 +177,14 @@
 document.addEventListener('click',function(e){document.querySelectorAll('details.langsel[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
 document.querySelectorAll('[data-yt]').forEach(function(w){var b=w.querySelector('button');if(!b)return;b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+w.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=w.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;w.replaceChildren(f)})});
 document.querySelectorAll('[data-carousel]').forEach(function(c){var tr=c.querySelector('.track');c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:(+b.dataset.dir)*tr.clientWidth*0.8,behavior:'smooth'})})})});
+document.querySelectorAll('[data-puzzle]').forEach(function(z){var picks=z.querySelectorAll('.mini-pick'),fb=z.querySelector('.mini-feedback'),done=z.querySelector('.mini-done'),sb=z.querySelector('.mini-sound'),on=false,snd=null,solved=false;
+function hl(list){z.querySelectorAll('.is-conflict,.is-wrong').forEach(function(c){c.classList.remove('is-conflict','is-wrong')});(list||'').split(' ').forEach(function(i){if(i!=='')z.querySelector('[data-cell="'+i+'"]').classList.add('is-conflict')})}
+function audio(){if(!snd){snd=new Audio();snd.preload='auto';snd.src=snd.canPlayType('audio/ogg; codecs="opus"')?'/audio/found.ogg':'/audio/found.m4a';snd.volume=.9}return snd}
+if(sb)sb.addEventListener('click',function(){on=!on;sb.setAttribute('aria-pressed',on);sb.querySelector('span').textContent=on?sb.dataset.on:sb.dataset.off;if(on)audio();else if(snd){snd.pause()}});
+picks.forEach(function(b){b.disabled=false;b.addEventListener('click',function(){if(solved)return;hl(b.dataset.hl);fb.textContent=b.dataset.msg;
+if(b.dataset.ok==='1'){solved=true;b.classList.add('is-found');z.classList.add('is-solved');picks.forEach(function(p){p.setAttribute('aria-disabled','true')});done.hidden=false;fb.classList.add('is-ok');
+if(on){var a=audio();if(a.paused){a.currentTime=0;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){})}}}
+else{fb.classList.remove('is-ok');b.classList.remove('is-wrong');void b.offsetWidth;b.classList.add('is-wrong')}})})});
 var bar=document.querySelector('[data-topbar]');if(bar){var s=function(){bar.classList.toggle('is-solid',window.scrollY>40)};s();window.addEventListener('scroll',s,{passive:true})}
 var els=document.querySelectorAll('[data-reveal]');
 if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('is-in')});return}
