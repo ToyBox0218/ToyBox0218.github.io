@@ -95,7 +95,15 @@ html[lang="en"] .sec h2 { letter-spacing: 0; }
 .b2 { width: 460px; height: 460px; right: -80px; top: 24%; background: #ffe7b0; animation-delay: -6s; }
 .b3 { width: 380px; height: 380px; left: 38%; bottom: -160px; background: #eadcff; animation-delay: -12s; }
 @keyframes drift { to { transform: translate3d(40px, -30px, 0) scale(1.08); } }
-.waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.waves { position: absolute; inset: 0; overflow: hidden; }
+/* each wave is two screens wide and seamless; sliding it by half its width loops without a jump. Layers move at different speeds and directions */
+.wave { position: absolute; top: 0; left: 0; width: 200%; height: 100%; will-change: transform; animation: wave-flow 60s linear infinite; }
+.w2 { animation-duration: 84s; animation-direction: reverse; }
+.w3 { animation-duration: 40s; }
+.w4 { animation-duration: 30s; animation-direction: reverse; }
+@keyframes wave-flow { to { transform: translate3d(-50%, 0, 0); } }
+/* phones: one wave period spans two screens, so the hills stay gentle instead of steep */
+@media (max-width: 640px) { .wave { width: 400%; } }
 .spark { position: absolute; width: 18px; height: 18px; background: var(--gold); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); opacity: .7; animation: twinkle 3.6s ease-in-out infinite; }
 .s1 { left: 12%; top: 30%; } .s2 { left: 22%; top: 70%; width: 12px; height: 12px; animation-delay: -1s; }
 .s3 { right: 16%; top: 26%; width: 14px; height: 14px; animation-delay: -2s; } .s4 { right: 10%; top: 62%; animation-delay: -.5s; }
@@ -175,6 +183,13 @@ html[lang="en"] .work-info h3 { letter-spacing: 0; }
 .yt-handle { margin: 0 0 16px; font-size: 18px; font-weight: 600; color: var(--plum-2); letter-spacing: .02em; }
 .yt-desc { margin: 0 0 28px; color: var(--ink-2); }
 .yt-text p:last-child { margin: 0; }
+/* studio social pages under the YouTube button (2026-12-16) */
+.yt-text p:has(+ .social-h) { margin: 0; }
+.social-h { margin: 30px 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--ink-2); }
+.social { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.social a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font-size: 15px; font-weight: 600; text-decoration: none; transition: border-color .25s, color .25s, transform .25s; }
+.social a:hover { border-color: var(--plum); color: var(--plum); transform: translateY(-2px); }
+.social svg { flex: none; }
 
 /* ---------- Home: contact ---------- */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
@@ -355,6 +370,8 @@ html[lang="en"] .feature h3 { letter-spacing: 0; }
   .yt-avatar { width: 200px; height: 200px; margin: 0 auto; }
   .yt .eyebrow { justify-content: center; }
   .yt .btn { width: 100%; }
+  .social { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .social a { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 66px; padding: 8px 4px; border-radius: 18px; font-size: 13px; }
   .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   .game-hero { padding: 80px 0 36px; }
   .gh-lead { font-size: 16px; padding: 8px 18px; border-radius: 18px; }
