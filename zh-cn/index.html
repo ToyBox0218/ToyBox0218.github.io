@@ -30,7 +30,7 @@
     <a class="brand" href="/zh-cn/" aria-label="TIFFANY GAMES 首页"><img src="/img/studio/wordmark-s.webp" width="360" height="111" alt="TIFFANY GAMES"></a>
     <nav class="nav" aria-label="主菜单"><a href="#studio">关于我们</a><a href="#games">游戏作品</a><a href="#youtube">YouTube</a><a href="#contact">联系我们</a></nav>
     <div class="bar-tools">
-      <button type="button" class="sound-btn js-only" data-sound aria-pressed="false" data-on="声音：开" data-off="开启声音"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="snd-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-mute" d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>开启声音</span></button>
+      <button type="button" class="sound-btn js-only" data-sound aria-pressed="true" data-on="声音：开" data-off="开启声音"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="snd-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-mute" d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>声音：开</span></button>
       <details class="langsel">
         <summary aria-label="语言"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9S14.5 18.3 12 21M12 3C9.5 5.7 8.4 8.7 8.4 12s1.1 6.3 3.6 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="ls-full">简体中文</span><span class="ls-short" aria-hidden="true">简中</span></summary>
         <ul><li><a href="/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><span aria-current="true">简体中文</span></li><li><a href="/en/" hreflang="en" lang="en">English</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li></ul>
@@ -155,26 +155,36 @@
 </footer>
 <script>
 (function(){
-var SND=(function(){var K='tg-sound',on=false,ctx=null,gain=null,src=null,loading=null,fxa=null,wait=false,btns=[].slice.call(document.querySelectorAll('[data-sound]'));
-try{on=sessionStorage.getItem(K)==='on'}catch(e){}
-function save(){try{sessionStorage.setItem(K,on?'on':'off')}catch(e){}}
+var SND=(function(){var K='tg-sound',on=true,ctx=null,gain=null,src=null,loading=null,fxa=null,armed=false,btns=[].slice.call(document.querySelectorAll('[data-sound]'));
+// sound is on unless this visitor turned it off (localStorage, so the choice also holds on a later visit)
+function read(){var v=null;try{v=localStorage.getItem(K)}catch(e){}if(v===null){try{v=sessionStorage.getItem(K)}catch(e){}}return v!=='off'}
+on=read();
+function save(){try{localStorage.setItem(K,on?'on':'off')}catch(e){}}
 function ui(){btns.forEach(function(b){b.setAttribute('aria-pressed',on?'true':'false');b.querySelector('span').textContent=on?b.dataset.on:b.dataset.off})}
 function opus(){return !!new Audio().canPlayType('audio/ogg; codecs="opus"')}
-function mk(){if(ctx)return ctx;var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();ctx.onstatechange=function(){if(ctx.state==='running')wait=false};gain=ctx.createGain();gain.gain.value=0.4;gain.connect(ctx.destination);return ctx}
-function load(){if(loading)return loading;var order=opus()?['ogg','m4a']:['m4a','ogg'];loading=(function next(i){return fetch('/audio/bgm-title.'+order[i]).then(function(r){if(!r.ok)throw r.status;return r.arrayBuffer()}).then(function(ab){return new Promise(function(res,rej){ctx.decodeAudioData(ab,res,rej)})}).catch(function(e){if(i+1<order.length)return next(i+1);throw e})})(0);return loading}
-function resume(){if(ctx&&on&&!document.hidden&&ctx.state!=='running'){var p=ctx.resume();if(p&&p.catch)p.catch(function(){})}}
+function mk(){if(ctx)return ctx;var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();ctx.onstatechange=check;gain=ctx.createGain();gain.gain.value=0.4;gain.connect(ctx.destination);return ctx}
+function load(){if(loading)return loading;var order=opus()?['ogg','m4a']:['m4a','ogg'];loading=(function next(i){return fetch('/audio/bgm-title.'+order[i]).then(function(r){if(!r.ok)throw r.status;return r.arrayBuffer()}).then(function(ab){return new Promise(function(res,rej){ctx.decodeAudioData(ab,res,rej)})}).catch(function(e){if(i+1<order.length)return next(i+1);throw e})})(0);loading.catch(function(){loading=null});return loading}
+function resume(){if(ctx&&on&&!document.hidden&&ctx.state!=='running'){var p=ctx.resume();if(p&&p.then)p.then(check,function(){})}}
 function pause(){if(ctx&&ctx.state==='running')ctx.suspend()}
-function bgm(){if(!mk())return;load().then(function(b){if(src)return;src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.connect(gain);src.start(0);if(on&&!document.hidden)resume();else pause()}).catch(function(){});resume()}
+function bgm(){if(!mk())return;load().then(function(b){if(!src){src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.connect(gain);src.start(0)}if(on&&!document.hidden)resume();else pause();check()}).catch(function(){});resume()}
 function fxEl(){if(!fxa){fxa=new Audio();fxa.preload='auto';fxa.src=opus()?'/audio/found.ogg':'/audio/found.m4a';fxa.volume=.9}return fxa}
-function set(v){on=v;save();ui();if(on){bgm();fxEl()}else{pause();if(fxa)fxa.pause()}}
-btns.forEach(function(b){b.addEventListener('click',function(){if(on&&wait){wait=false;bgm();return}set(!on)})});
-// remembered "on": start now; if the browser blocks it, the next tap or key anywhere starts it (no error shown);
-// a first tap on the switch itself while still blocked starts the sound instead of turning it off
-function unlock(e){if(!on||(e&&e.target.closest&&e.target.closest('[data-sound]')))return;bgm();if(ctx&&ctx.state==='running'){['pointerdown','keydown','touchend'].forEach(function(t){document.removeEventListener(t,unlock,true)})}}
-if(on){wait=true;['pointerdown','keydown','touchend'].forEach(function(t){document.addEventListener(t,unlock,true)});bgm()}
+// browsers only allow sound after the visitor interacts: nothing is created or downloaded on load;
+// the first press, tap or key anywhere starts the BGM, and these listeners go away once it is playing.
+// A blocked start shows nothing and simply waits for the next interaction.
+var EV=['pointerdown','pointerup','touchstart','touchend','keydown'];
+function arm(){if(armed)return;armed=true;EV.forEach(function(t){document.addEventListener(t,unlock,true)})}
+function disarm(){if(!armed)return;armed=false;EV.forEach(function(t){document.removeEventListener(t,unlock,true)})}
+function check(){if(ctx&&src&&ctx.state==='running')disarm()}
+// a first press on the switch itself (it already shows "on") means "turn it off", and the trailer pauses the BGM: neither starts it
+// a press the browser does not count as interaction (e.g. the touchstart of a scroll) is skipped: nothing is created or downloaded
+function unlock(e){if(!on){disarm();return}var t=e&&e.target;if(t&&t.closest&&t.closest('[data-sound],[data-yt]'))return;var ua=navigator.userActivation;if(ua&&!ua.isActive)return;bgm()}
+function set(v,keep){on=v;if(!keep)save();ui();if(on){bgm();fxEl()}else{pause();if(fxa)fxa.pause();disarm()}}
+btns.forEach(function(b){b.addEventListener('click',function(){set(!on)})});
+if(on)arm();
+window.addEventListener('pageshow',function(e){if(e.persisted&&read()!==on){on=!on;ui();if(on)arm();else{pause();disarm()}}});
 document.addEventListener('visibilitychange',function(){if(document.hidden)pause();else resume()});
 ui();
-return {on:function(){return on},off:function(){if(on)set(false)},fx:function(){if(!on)return;var a=fxEl();if(a.paused){a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){})}}}})();
+return {on:function(){return on},off:function(){if(on)set(false,true)},fx:function(){if(!on)return;var a=fxEl();if(a.paused){a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){})}}}})();
 document.addEventListener('click',function(e){document.querySelectorAll('details.langsel[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
 document.querySelectorAll('[data-yt]').forEach(function(w){var b=w.querySelector('button');if(!b)return;b.addEventListener('click',function(){SND.off();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+w.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=w.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;w.replaceChildren(f)})});
 document.querySelectorAll('[data-carousel]').forEach(function(c){var tr=c.querySelector('.track');c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:(+b.dataset.dir)*tr.clientWidth*0.8,behavior:'smooth'})})})});
