@@ -47,6 +47,16 @@ html[lang="ja"] .hero-lead, html[lang="ja"] .gh-lead { word-break: keep-all; ove
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
 .nav a:hover { color: var(--plum); }
 .nav a:hover::after { transform: scaleX(1); }
+/* 2026-12-15 round 3: one site-wide sound switch next to the language menu (same look in the puzzle card) */
+.bar-tools { display: flex; align-items: center; gap: 10px; }
+.sound-btn, .mini-sound { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .7); color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
+.mini-sound { background: #fff; min-height: 40px; }
+.sound-btn:hover, .mini-sound:hover { border-color: var(--plum); color: var(--plum); }
+.sound-btn .snd-wave, .mini-sound .snd-wave { display: none; }
+.sound-btn[aria-pressed="true"], .mini-sound[aria-pressed="true"] { color: #fff; background: var(--plum); border-color: var(--plum); }
+.sound-btn[aria-pressed="true"] .snd-wave, .mini-sound[aria-pressed="true"] .snd-wave { display: inline; }
+.sound-btn[aria-pressed="true"] .snd-mute, .mini-sound[aria-pressed="true"] .snd-mute { display: none; }
+.ls-short { display: none; }
 .langsel { position: relative; }
 .langsel summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .7); font-size: 14px; color: var(--ink-2); white-space: nowrap; }
 .langsel summary::-webkit-details-marker { display: none; }
@@ -243,12 +253,9 @@ html[lang="en"] .mini-text h3 { letter-spacing: 0; }
 .mini-nojs { margin-top: 14px; color: var(--ink-2); line-height: 2.2; }
 .js .mini-nojs, html:not(.js) .js-only { display: none; }
 .mini-tools { margin: 18px 0 0; }
-.mini-sound { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-.mini-sound:hover { border-color: var(--plum); color: var(--plum); }
-.mini-sound .snd-wave { display: none; }
-.mini-sound[aria-pressed="true"] { color: var(--plum); border-color: rgba(92, 26, 51, .45); background: #fbeef3; }
-.mini-sound[aria-pressed="true"] .snd-wave { display: inline; }
-.mini-sound[aria-pressed="true"] .snd-mute { display: none; }
+.mini-again-row { margin: 12px 0 0 !important; }
+.mini-again { min-height: 40px; padding: 4px 2px; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--plum); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.mini-again:hover { color: var(--plum-2); }
 
 .features { display: grid; gap: 28px; }
 .feature { position: relative; overflow: hidden; display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: center; border-radius: var(--radius); padding: 28px 56px; background: var(--paper); isolation: isolate; box-shadow: 0 24px 50px -30px rgba(92, 26, 51, .3), 0 0 0 1px rgba(92, 26, 51, .06); }
@@ -311,7 +318,7 @@ html[lang="en"] .feature h3 { letter-spacing: 0; }
   .wrap { padding: 0 28px; }
   .topbar-in { padding: 10px 28px; }
   .nav { display: none; }
-  .langsel { margin-left: auto; }
+  .bar-tools { margin-left: auto; }
   .studio { grid-template-columns: 1fr; gap: 0; }
   .studio .sec-head { margin-bottom: 40px; }
   .work-info { grid-template-columns: 1fr; grid-template-areas: "title" "desc" "actions" "try" "facts"; }
@@ -327,6 +334,7 @@ html[lang="en"] .feature h3 { letter-spacing: 0; }
   .wrap { padding: 0 22px; }
   .topbar-in { padding: 8px 18px; min-height: 58px; }
   .brand img { width: 108px; }
+  .bar-tools { gap: 8px; }
   .hero { height: clamp(560px, 92svh, 760px); }
   .hero-eyebrow { margin-top: 26px; font-size: 13px; letter-spacing: .32em; }
   .hero-lead { font-size: 17px; letter-spacing: .06em; }
@@ -371,6 +379,16 @@ html[lang="en"] .feature h3 { letter-spacing: 0; }
   .foot { padding-top: 56px; }
   .foot-in { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
   .copy { padding: 20px 22px 0; margin-top: 44px; }
+}
+/* narrow phones: brand + sound switch + language menu must fit in one bar */
+@media (max-width: 420px) {
+  .topbar-in { gap: 10px; padding: 8px 14px; }
+  .brand { padding: 6px 0; }
+  .brand img { width: 92px; }
+  .sound-btn { padding: 0 11px; font-size: 13px; gap: 5px; }
+  .langsel summary { padding: 0 10px; gap: 4px; font-size: 13px; }
+  .langsel .ls-full { display: none; }
+  .langsel .ls-short { display: inline; }
 }
 /* English / Japanese tags need ~360px on one line: on narrow phones show 1 + 2 instead of a lone last tag */
 @media (max-width: 420px) {
