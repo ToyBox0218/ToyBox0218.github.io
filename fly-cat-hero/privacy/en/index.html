@@ -12,6 +12,7 @@
 body{margin:0;background:var(--back);color:var(--ink);font:17px/1.75 system-ui,-apple-system,"Segoe UI",Roboto,Arial,system-ui,sans-serif;overflow-wrap:anywhere}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 3rem;background:var(--paper);min-height:100vh}
 nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+nav.more{margin:2.5rem 0 0}
 nav a{padding:.55rem 1rem;border:1px solid var(--line);border-radius:.6rem;color:var(--link);text-decoration:none;line-height:1.4}
 nav a[aria-current]{background:var(--link);border-color:var(--link);color:var(--paper);font-weight:700}
 nav a:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
@@ -24,12 +25,13 @@ mark{background:var(--mark);color:#2b2118;font-weight:700;padding:.1em .35em;bor
 <body><main>
 <nav aria-label="Language"><a href="../zh-TW/index.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a><a href="../en/index.html" lang="en" hreflang="en" aria-current=page>English</a><a href="../ja/index.html" lang="ja" hreflang="ja">日本語</a></nav>
 <h1>Privacy Policy: Fly! Cat Hero</h1>
-<p>Effective date: December 30, 2026<br>
+<p>Effective date: December 31, 2026<br>
 Developer: TIFFANY GAMES<br>
 Contact: <a href="mailto:toybox0218@gmail.com">toybox0218@gmail.com</a></p>
-<p>This policy explains what data "Fly! Cat Hero" (the "Game") uses. The Game has no sign-up. It does not ask for your name, phone number or email, and it does not access your precise location, contacts, photos or microphone.</p>
+<p>This policy explains what data "Fly! Cat Hero" (the "Game") uses. The Game has no sign-up. It does not ask for your real name, phone number or email, and it does not access your precise location, contacts, photos or microphone.</p>
 <h2>1. Data stored only on your phone</h2>
-<p>Your coins, purchases made with coins, scores, number of runs, missions and daily gifts, stage progress and settings (language, music, vibration) are stored on your phone and are not sent to us. The Game does not use Android cloud backup. If you delete the Game or clear its data, this data is deleted and cannot be recovered.</p>
+<p>Your coins, purchases made with coins, scores, number of runs, missions and daily gifts, stage progress and settings (language, music, vibration) are stored on your phone. Only if you join the online rankings are the scores described in section 3 sent to our server. The rest is not sent to us. The Game does not use Android cloud backup. The list of players you hide in the rankings is also kept only on your phone.</p>
+<p>If you delete the Game or clear its data, this data is deleted and cannot be recovered.</p>
 <h2>2. Ads</h2>
 <p>The Game shows ads through Google AdMob. When you are online, Google's ads software automatically collects and uses the following data for advertising, analytics and fraud prevention:</p>
 <ul>
@@ -45,37 +47,65 @@ Contact: <a href="mailto:toybox0218@gmail.com">toybox0218@gmail.com</a></p>
 <li>You can reset or delete your advertising ID in your Android settings.</li>
 </ul>
 <h2>3. Online rankings</h2>
-<p>Before the Game sends your first score, it asks whether you want to join. Until you choose "Join", your scores stay on your phone. They are not sent, and no number is created.</p>
-<p>After you join, when you finish a run that is farther than any you have already sent this season, the Game automatically sends that run to our server. Daily stage results are not sent.</p>
+<p>Before the Game sends your first score, it asks whether you want to join. Until you choose "Join", your scores stay on your phone. They are not sent, and the private code and player number described below are not created.</p>
+<p>After you join, when you finish a run that is farther than any you have already sent this season, the Game automatically sends that run to our server. An extra flight you get by watching an ad is part of the same run: the run is sent when it first ends, and sent again if the extra flight takes you farther. The new result replaces the old one. Daily stage results are not sent.</p>
 <p><strong>What is sent:</strong></p>
 <ul>
 <li>The result of the run: distance, best shot, max combo, number of Perfects, gates broken, duration in seconds, the time you finished, season and rules version</li>
 <li>The treasure and helpers you had, and the look and title you used</li>
-<li>A record of your controls: the map number, and what you pressed and when. It is used only to check that scores are real</li>
-<li>A random number created by your phone, used to recognize the same player. It is not connected to your name, phone number or advertising ID. The server stores only a converted (hashed) form, not the original number, along with when you joined and when you last sent a score</li>
+<li>A record of your controls: the map number, the rules version, the abilities of your launcher and outfit, whether you took an extra flight by watching an ad, and what you pressed and when. It is used only to check that scores are real</li>
+<li>Your private code: a random code created by your phone, used to recognize the same player. It is not connected to your name, phone number or advertising ID. The server stores only a converted (hashed) form, not the original code</li>
 </ul>
-<p><strong>What everyone can see:</strong> a randomly assigned name (such as "Sleepy Ginger 123"), rank, distance and the other results of the run, treasure, helpers, look, title and date. The record of your controls is not public.</p>
-<p><strong>IP address:</strong> When you connect (viewing the rankings also connects), Cloudflare, which hosts our server, processes your IP address to deliver data and protect the service. Our rankings database does not store IP addresses.</p>
-<p><strong>You do not have to join:</strong> If you choose "Don't Join" when asked, no scores are sent and no number is created (opening the rankings to look at them still connects, as described above). After joining, you can tap "Leave &amp; Delete My Scores" at any time, and nothing more is sent. The rest of the Game works as before. To join again, tap "Rejoin" in the rankings.</p>
-<h2>4. Who receives data</h2>
-<p>Google collects the data described in Section 2 to provide ads. Cloudflare stores and delivers rankings data on our behalf. We may also have to provide data when the law requires it. These companies' servers may be outside the country where you live.</p>
-<h2>5. Security</h2>
+<p><strong>What the server also records:</strong> when you joined, when you last sent a score, and your player number. The player number is 6 digits picked at random by the server, such as #482913. It stays the same when you change your name. It is used only to tell players apart and to report them. It cannot be used to log in.</p>
+<p><strong>What everyone can see:</strong> your name and player number, rank, distance and the other results of the run, treasure, helpers, look, title and date. If you do not choose a name, you get a randomly assigned one, such as "Sleepy Ginger". The rankings data sent to each phone also includes how many times the name has been changed. This is used to identify which name is being reported and is not shown on screen. The record of your controls, and whether you took an extra flight, are not public.</p>
+<p><strong>IP address:</strong> When you connect (only viewing the rankings or only sending a report also connects), Cloudflare, which hosts our server, processes your IP address to deliver data and protect the service. Our rankings database does not store IP addresses.</p>
+<p><strong>You do not have to join:</strong> If you choose "Don't Join" when asked, no scores are sent, and no private code or player number is created (opening the rankings to look at them still connects, as described above). After joining, you can tap "Leave &amp; Delete My Scores" at any time, and no more scores are sent. The rest of the Game works as before. To join again, tap "Rejoin" in the rankings.</p>
+<h2>4. Ranking names and reports</h2>
+<p><strong>Choosing a name is optional.</strong> After you join, you can choose your own name or keep the random one. Everyone can see a name you choose, so <strong>do not use your real name, school, phone number or other personal information</strong>. Before choosing a name, you must agree to the Name Rules, which are a separate document.</p>
+<p><strong>What is sent when you choose or change a name:</strong> the name you typed, the version of the rules you agreed to, whether you agreed to spend coins, whether you agreed to let us check a doubtful name first, a random request number (so that you are not charged coins twice for the same change), and your private code.</p>
+<p><strong>What the server stores:</strong></p>
+<ul>
+<li>Your current name, how many times you have changed it, its current status and the time of that status, and the version of the rules you agreed to</li>
+<li>The day of your last name change, how many names you tried that day, and your most recent request numbers and their results</li>
+<li>How many times your name has been replaced, and when you can choose one again</li>
+</ul>
+<p>Names that are refused are not stored. A doubtful name is stored only after you agree to send it to us for checking.</p>
+<p><strong>Automatic checks:</strong> The server first checks names against a list of blocked words. Names that clearly break the rules cannot be used. For doubtful names, a random name is shown until we have checked them. When several players report the same name, it is also replaced with a random name automatically until we check it. This affects only the name, not scores or ranks.</p>
+<p><strong>What is sent when you report a name:</strong> the player number being reported, which of that player's names it was (first, second and so on), and the reason you chose. If you have joined the rankings, your private code is also sent. The server also stores the reported name and the time of the report.</p>
+<ul>
+<li>If you have joined: the server records that the report came from you, the last day you sent a report and how many you sent that day, to prevent repeated reports.</li>
+<li>If you have not joined: the server records only the reason, time and number of reports, not who sent them.</li>
+</ul>
+<p>We do not tell the reported player who reported them.</p>
+<h2>5. Who receives data</h2>
+<p>Google collects the data described in Section 2 to provide ads. Cloudflare stores and delivers rankings data on our behalf, including names and reports.</p>
+<p>When a name is reported, we review it again to guard against false reports. For this review we use services from other companies that process data for us. They see the name, player number, how many times the name has been changed, the reasons, number and time of reports, and how many times the player's name has been replaced. They do not see private codes or who sent the reports.</p>
+<p>We may also have to provide data when the law requires it. These companies' servers may be outside the country where you live.</p>
+<h2>6. Security</h2>
 <p>The connection between the Game and our server is encrypted (HTTPS). No method is completely secure.</p>
-<h2>6. Retention and deletion</h2>
+<h2>7. Retention and deletion</h2>
+<p>The automatic deletions below run once a day, and there is a limit on how much is deleted each day. If a lot of data is due at once, it may take a few more days. This limit does not apply when you leave the rankings yourself.</p>
 <ul>
 <li><strong>Data on your phone:</strong> deleted when you delete the Game or clear its data.</li>
 <li><strong>Season scores:</strong> deleted automatically about 90 days after the season ends.</li>
-<li><strong>All-time scores and your random number:</strong> deleted automatically if you send no score for 90 days in a row (we clean up once a day). Any season scores you still have are deleted at the same time. A farther run replaces the old one. A number that was blocked for sending fake scores is kept, only to stop it from sending again; its scores are deleted in the same way.</li>
-<li><strong>To delete your rankings data:</strong> on the Home screen, open "Settings" → "About" → "Leave &amp; Delete My Scores". Once you are online, your scores, control records and number are deleted from the server. If you are offline, they are deleted the next time you open the Game and connect.</li>
+<li><strong>All-time scores, name and numbers:</strong> deleted automatically if you send no score for 90 days in a row (if you joined but never sent a score, we count from the day you joined). Any season scores you still have, reports you sent, and reports and review records about your name are deleted at the same time. A farther run replaces the old one, and a new name replaces the old one.</li>
+<li><strong>Reports:</strong> deleted automatically after about 90 days. They include the name at that time, so an old name that was reported may remain until then, even after it is changed.</li>
+<li><strong>Names we replace:</strong> the original text is kept for about 14 days so that we can restore it if we made a mistake, and is then deleted automatically. Names inside reports follow the item above.</li>
+<li><strong>Review records:</strong> deleted automatically after about 90 days. They contain the converted private code, the player number, what was done, the reason, the status before the change and a converted form of the name, but not the name itself.</li>
+<li><strong>Names that may not be used again:</strong> the name itself is not stored. We keep only a converted form and the date, plus the reason if we blocked the name directly, to stop anyone from using the name again. This item does not include your player number or private code, has no automatic deletion date, and is not deleted when you leave the rankings.</li>
+<li><strong>Blocked players:</strong> if a player is blocked for sending fake scores, we keep the converted private code, the player number, and records such as the time of joining and the number of name changes, only to stop more fake scores. Their scores and name are still deleted when they leave, or after 90 days in a row without a score.</li>
+<li><strong>To delete your rankings data:</strong> on the Home screen, open "Settings" → "About" → "Leave &amp; Delete My Scores". Once you are online, your scores, control records, name, converted private code, player number, the reports you sent, and the reports and review records about you are deleted from the server. If you are offline, they are deleted the next time you open the Game and connect. If you rejoin, you get a new player number and need to choose a name again. Your old player number may later be given to someone else. Reports sent by people who have not joined cannot be linked to a person, so they remain until they are deleted automatically after about 90 days.</li>
+<li><strong>Other players' phones:</strong> each phone keeps a temporary copy of the rankings. After you change your name or delete your data, other phones update when they next load the rankings, usually within a few minutes while online.</li>
 <li><strong>Backups:</strong> Cloudflare automatically keeps recent backups of the database, used only to restore it if something goes wrong. Deleted data also disappears from the backups within 30 days.</li>
-<li><strong>Please leave the rankings before you delete the Game.</strong> Your number exists only on your phone, so deleting the Game does not delete your scores from the rankings right away. They are deleted automatically after 90 days without a new score. If you have already deleted the Game and want them deleted sooner, contact us with your ranking name, distance and date. We will delete the scores after checking.</li>
+<li><strong>Please leave the rankings before you delete the Game.</strong> Your private code exists only on your phone, so deleting the Game does not delete your scores and name from the rankings right away. They are deleted automatically after 90 days without a new score. If you have already deleted the Game and want them deleted sooner, contact us with your ranking name, player number, distance and date. We will delete them after checking.</li>
 <li><strong>Ad data collected by Google:</strong> kept and deleted by Google under its own policies.</li>
 </ul>
-<h2>7. Age</h2>
+<h2>8. Age</h2>
 <p>The Game is for players aged 13 and over. It is not designed for children under 13, and we do not knowingly collect their data. If you are a parent and find that your child's data was sent, contact us and we will delete it.</p>
-<h2>8. Your rights</h2>
+<h2>9. Your rights</h2>
 <p>Depending on where you live, you may have the right to access, correct or delete your data, or to object to its use. Contact us using the details above. We use the contact details you give us only to reply to you.</p>
-<h2>9. Changes</h2>
+<h2>10. Changes</h2>
 <p>If this policy changes, we will update this page and the effective date.</p>
+<nav class="more" aria-label="Name Rules"><a href="../../name-rules/en/index.html">Name Rules</a></nav>
 </main></body>
 </html>
